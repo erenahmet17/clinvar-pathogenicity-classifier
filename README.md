@@ -6,6 +6,8 @@ GRCh38 ClinVar missense SNV'leri için hesaplamalı kanıt (PP3/BP4 tarzı) skor
 
 V2 bundle'ı (`research-v2`, AF dahil) tarihsel karşılaştırma için tutulur; yüksek AUC'si (0.994) kısmen frekans döngüselliğinden gelir. Eski `0.9962` AUC ise model seçimine giren eski test verisine aittir.
 
+> **İlgili çalışma:** `research-v3` çıktıları üzerinde yürütülen alt grup kalibrasyonu, uyumlu tahmin (conformal prediction), maliyete dayalı karar eşiği ve zamansal dağılım kayması analizleri (LendingClub kredi riski karşılaştırmasıyla birlikte) [probabilistic-classifier-reliability](https://github.com/erenahmet17/probabilistic-classifier-reliability) reposunda yer almaktadır.
+
 ## Kurulum ve çalıştırma
 
 Test edilen ortam **Python 3.12**. Repo root'unda:
@@ -37,17 +39,17 @@ HFE p.Cys282Tyr (`chr6:g.26092913G>A`) patojenik/düşük penetranslı bir istis
 
 ### V3 — `missense-noaf-v3` (varsayılan)
 
-| Özellik | Kaynak (dbNSFP 4.8a) | Etiketle eğitilmiş mi? | Politika |
-|---|---|---|---|
-| `esm1b` | ESM1b rankscore | Hayır (protein dil modeli) | İsteğe bağlı |
-| `sift4g` | SIFT4G converted rankscore | Hayır (homoloji) | İsteğe bağlı |
-| `provean` | PROVEAN converted rankscore | Hayır (homoloji) | İsteğe bağlı |
-| `gerp_91way` | GERP 91 memeli | Hayır (korunmuşluk) | İsteğe bağlı |
-| `phylop_100way` | phyloP 100way vertebrate | Hayır (korunmuşluk) | **Gerekli** |
-| `phylop_470way` | phyloP 470way memeli | Hayır (korunmuşluk) | İsteğe bağlı |
-| `phastcons_100way` | phastCons 100way vertebrate | Hayır (korunmuşluk) | İsteğe bağlı |
-| `alphamissense` | AlphaMissense rankscore | ClinVar yok; zayıf etiket olarak popülasyon frekansı | İsteğe bağlı |
-| `cadd_phred` | CADD Phred | ClinVar yok | **Gerekli** |
+| Özellik            | Kaynak (dbNSFP 4.8a)        | Etiketle eğitilmiş mi?                               | Politika     |
+| ------------------ | --------------------------- | ---------------------------------------------------- | ------------ |
+| `esm1b`            | ESM1b rankscore             | Hayır (protein dil modeli)                           | İsteğe bağlı |
+| `sift4g`           | SIFT4G converted rankscore  | Hayır (homoloji)                                     | İsteğe bağlı |
+| `provean`          | PROVEAN converted rankscore | Hayır (homoloji)                                     | İsteğe bağlı |
+| `gerp_91way`       | GERP 91 memeli              | Hayır (korunmuşluk)                                  | İsteğe bağlı |
+| `phylop_100way`    | phyloP 100way vertebrate    | Hayır (korunmuşluk)                                  | **Gerekli**  |
+| `phylop_470way`    | phyloP 470way memeli        | Hayır (korunmuşluk)                                  | İsteğe bağlı |
+| `phastcons_100way` | phastCons 100way vertebrate | Hayır (korunmuşluk)                                  | İsteğe bağlı |
+| `alphamissense`    | AlphaMissense rankscore     | ClinVar yok; zayıf etiket olarak popülasyon frekansı | İsteğe bağlı |
+| `cadd_phred`       | CADD Phred                  | ClinVar yok                                          | **Gerekli**  |
 
 İsteğe bağlı skor kaynakta yoksa veya transkriptler arasında birden çok farklı değer varsa bilinmiyor (NaN) olarak kalır; tahmin edilmez. XGBoost eksik değerleri doğal olarak işler. Kullanılmayan karşılaştırma: REVEL (ClinVar/HGMD örtüşmesi) ve AF içeren skorlar (ClinPred, BayesDel `add_af`) modele girmez.
 
